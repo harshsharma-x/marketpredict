@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 backend/fetch_stock_data.py 1D 1h 4h)",
+      "Bash(python3 -c ':*)"
+    ]
+  }
+}

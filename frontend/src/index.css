@@ -1,0 +1,156 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: "Inter", sans-serif;
+  background: #0d1117;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #0d1117;
+  overflow-x: hidden;
+}
+
+#root { min-height: 100vh; }
+* { box-sizing: border-box; }
+
+/* ─── Scrollbars ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+
+/* ─── Base layer ──────────────────────────────────────────────────────────── */
+@layer base {
+  ::selection { background: rgba(69, 208, 176, 0.2); color: white; }
+}
+
+/* ─── Component layer ─────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Glass panels */
+  .panel-glass {
+    @apply bg-[#161b22] backdrop-blur-sm;
+  }
+
+  /* Field inputs */
+  .field-shell {
+    @apply w-full rounded-xl border border-white/10 bg-white/[0.05] px-3.5 py-2.5 text-sm text-white outline-none transition-all
+           placeholder:text-white/30 focus:border-white/20 focus:bg-white/[0.08];
+  }
+
+  /* Display font class */
+  .font-display { font-family: "Space Grotesk", sans-serif; }
+  .font-mono { font-family: "JetBrains Mono", monospace; }
+
+  /* Data pills / badges */
+  .data-pill {
+    @apply inline-flex items-center rounded-md border border-white/10 bg-white/[0.05] px-2.5 py-1 text-xs text-white/60;
+  }
+
+  /* Signal badges — clean, no glow */
+  .signal-strong-buy {
+    @apply rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 font-display text-sm font-semibold text-emerald-400;
+  }
+  .signal-buy {
+    @apply rounded-md border border-emerald-500/25 px-3 py-1 font-display text-sm font-semibold text-emerald-400;
+    background: rgba(16, 185, 129, 0.08);
+  }
+  .signal-strong-sell {
+    @apply rounded-md border border-red-500/40 bg-red-500/10 px-3 py-1 font-display text-sm font-semibold text-red-400;
+  }
+  .signal-sell {
+    @apply rounded-md border border-red-500/25 px-3 py-1 font-display text-sm font-semibold text-red-400;
+    background: rgba(239, 68, 68, 0.08);
+  }
+  .signal-wait {
+    @apply rounded-md border border-white/15 bg-white/[0.04] px-3 py-1 font-display text-sm font-semibold text-white/50;
+  }
+
+  /* Live dot indicator — subtle */
+  .live-dot {
+    @apply inline-block h-2 w-2 rounded-full bg-emerald-400;
+    animation: livePulse 2.4s ease-in-out infinite;
+  }
+
+  /* Section eyebrow */
+  .eyebrow {
+    @apply text-[10px] font-medium uppercase tracking-[0.25em] text-white/35;
+  }
+}
+
+/* ─── Utility layer ───────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-glow { color: #45d0b0; }
+  .text-copper { color: #ff9b4a; }
+  .text-ember { color: #ff6b4a; }
+  .text-ocean { color: #53b6ff; }
+  .text-violet { color: #a78bfa; }
+  .text-mist { color: #c3e7e2; }
+
+  .gradient-text-primary {
+    background: linear-gradient(135deg, #45d0b0 0%, #53b6ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* No scrollbar */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Ticker scroll */
+  .ticker-track { display: flex; width: max-content; animation: tickerScroll 80s linear infinite; }
+  .ticker-track:hover { animation-play-state: paused; }
+}
+
+/* ─── Keyframes ───────────────────────────────────────────────────────────── */
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ─── Range slider ────────────────────────────────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.1);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ff9b4a;
+  cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.15);
+  transition: transform 0.15s;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+select option {
+  background: #161b22;
+  color: white;
+}

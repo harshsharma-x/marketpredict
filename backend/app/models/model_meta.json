@@ -1,0 +1,12 @@
+{
+  "accuracy": 55.0,
+  "n_samples": 228525,
+  "n_features": 18,
+  "timeframes": [
+    "1h",
+    "4h",
+    "1D"
+  ],
+  "lookahead_bars": 10,
+  "min_move_pct": 0.3
+}
